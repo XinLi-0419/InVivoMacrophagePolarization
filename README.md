@@ -1,4 +1,4 @@
-# mMo analysis code
+# InVivoMacrophagePolarization
 
 This repository contains scRNA-seq sample processing and downstream scRNA-seq
 and Xenium analyses for the mMo study. Downstream modules begin with annotated
@@ -33,9 +33,9 @@ formats, and metadata columns are documented in
 [`data/README.md`](data/README.md).
 
 The analysis-ready base tables underlying the reported results are provided in
-the manuscript Supplementary Tables. Large raw and annotated objects are
-distributed through the study data repository cited in the manuscript; insert
-its DOI or accession here before public release.
+the manuscript Supplementary Tables. Large raw and annotated objects are not
+included in this code repository; their repository accession is reported in
+the manuscript.
 
 ## Running the analysis
 

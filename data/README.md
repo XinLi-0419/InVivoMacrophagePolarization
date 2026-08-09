@@ -46,7 +46,7 @@ the main README before release.
 
 ## scRNA-seq sample processing
 
-`R/00_scrna_sample_processing.R` reconstructs the unannotated integrated and
+`R/01_scrna_sample_processing.R` reconstructs the unannotated integrated and
 sketched Seurat objects from BPCells count-matrix directories and
 `sample_metadata.csv`. Each matrix directory is named `<Directory>_<Name>`.
 The metadata table contains `Directory`, `Name`, and the prespecified
@@ -72,7 +72,7 @@ use the separately distributed, analysis-ready annotated objects listed below.
 - `m1_m2_signature_genes.rds` is a named character vector with
   `M1.Markers` and `M2.Markers` groups.
 - `pathway_gene_sets.rds` is an ordered list containing the 14 pathway names
-  validated in `R/02_scrna_macrophage_states.R`.
+  validated in `R/03_scrna_macrophage_states.R`.
 
 ## Trajectory, velocity, and SCENIC inputs
 
