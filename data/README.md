@@ -41,8 +41,7 @@ data/
 
 Analysis-ready base tables are supplied in the manuscript Supplementary Tables.
 Large inputs are distributed through the study data repository cited in the
-manuscript and are not tracked in Git. Add the repository DOI or accession to
-the main README before release.
+manuscript and are not tracked in Git.
 
 ## scRNA-seq sample processing
 
