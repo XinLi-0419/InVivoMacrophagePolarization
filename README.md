@@ -9,7 +9,7 @@ https://github.com/XinLi-0419/InVivoMacrophagePolarization.
 
 ## Run the example
 
-1. Extract the ZIP. Open a terminal in the directory containing this README,
+1. Download or clone this repository. Open a terminal in the directory containing this README,
    the `R` directory and the `demo` directory.
 2. Use R 4.5.2 and dplyr 1.2.0 to match the tested configuration. If dplyr is
    missing, install it in R with `install.packages("dplyr", repos="https://cloud.r-project.org")`.
@@ -106,7 +106,7 @@ remotes::install_github("bnprks/BPCells/r", ref = "v0.3.1", upgrade = "never")
 
 **Python setup.** With Conda installed, use the supplied environment definition.
 The last command below verifies the declared Python versions and updates the
-environment reports in the working copy. Keep the original ZIP for comparison.
+environment reports in the working copy. Retain the original environment reports for comparison.
 
 ```sh
 conda env create -f environment.yml
@@ -120,7 +120,7 @@ an estimate and excludes data downloads and analysis time.
 
 **Data and execution.** The study accessions are GSE343126 (scRNA-seq) and
 GSE343132 (Xenium). During peer review, use the access details in the manuscript.
-The ZIP excludes the large study datasets and third-party reference databases.
+This repository excludes the large study datasets and third-party reference databases.
 The simulated CSVs serve only the example. Full analyses require the corresponding
 processed objects, annotations and reference files listed in the data guide.
 
