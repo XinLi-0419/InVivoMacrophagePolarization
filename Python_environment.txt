@@ -50,7 +50,7 @@ natsort==8.4.0
 networkx==3.2.1
 numba==0.60.0
 numexpr==2.10.2
-numpy==1.26.4
+numpy==1.23.5
 numpy-groupies==0.11.3
 packaging==26.3
 pandas==2.0.3
@@ -71,7 +71,7 @@ requests==2.32.5
 scanpy==1.10.2
 scikit-learn==1.6.1
 scipy==1.11.4
-scvelo==0.3.2
+scvelo==0.3.3
 seaborn==0.13.2
 session_info==1.0.1
 six==1.17.0
