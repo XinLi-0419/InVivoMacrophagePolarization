@@ -105,7 +105,7 @@ mMo <- Seurat::RunUMAP(
   return.model = TRUE,
   verbose = FALSE
 )
-mMo[["sketch"]] <- Seurat::JoinLayers(mMo[["sketch"]])
+mMo[["sketch"]] <- SeuratObject::JoinLayers(mMo[["sketch"]])
 mMo$sketch.cells <- colnames(mMo) %in% colnames(mMo[["sketch"]]$data)
 
 saveRDS(mMo, file.path(processing_dir, "mmo_integrated.rds"))

@@ -19,7 +19,7 @@ mMo_sketch <- readRDS(require_input(
 
 # Condition-specific differential expression within each cell type.
 Seurat::DefaultAssay(mMo) <- "RNA"
-mMo <- Seurat::JoinLayers(mMo)
+mMo <- SeuratObject::JoinLayers(mMo)
 Seurat::Idents(mMo) <- "orig.condition"
 cell_types <- names(table(mMo$Cell.Types.full))
 comparison_conditions <- paste0(rep(c("CT", "DT"), each = 4), 1:4)

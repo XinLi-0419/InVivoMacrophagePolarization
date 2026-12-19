@@ -25,7 +25,7 @@ immune_subtypes <- c(
 macrophage_states <- c("AMs", "CD206hi IMs", "CD206lo IMs", "recMacs")
 t_cell_subtypes <- c("Th1", "Th2", "Th17", "Treg", "Tfh")
 target_definitions <- list(
-  Tcells = c("T", "T4", "T8"),
+  Tcells = c("T", "T4", "T8", t_cell_subtypes),
   Bcells = c("GC.B", "B")
 )
 
@@ -188,24 +188,27 @@ write_composition(
   composition_output
 )
 
-cd206lo_ratio <- immune_cells[
-  Cell.Subtypes == "CD206lo IMs",
-  .(n_cells = .N),
-  by = .(sample_name, condition, Inflammation.Zone)
-]
+# Count CD206lo IMs in each observed sample-zone, including true zeros.
+cd206lo_ratio <- cells[, .(
+  n_cells = sum(Cell.Subtypes == "CD206lo IMs", na.rm = TRUE)
+), by = .(sample_name, condition, Inflammation.Zone)]
+# Keep all CD206lo IMs in the denominator, then report only named zones.
 cd206lo_ratio[, total_cells := sum(n_cells), by = sample_name]
+cd206lo_ratio <- cd206lo_ratio[
+  !is.na(Inflammation.Zone) & nzchar(trimws(Inflammation.Zone))
+]
 cd206lo_ratio[, fraction := data.table::fifelse(
   total_cells > 0,
   n_cells / total_cells,
   NA_real_
 )]
 cd206lo_condition <- cd206lo_ratio[, .(
-  mean_fraction = mean(fraction, na.rm = TRUE),
+  mean_fraction = if (any(is.finite(fraction))) mean(fraction, na.rm = TRUE) else NA_real_,
   sd_fraction = stats::sd(fraction, na.rm = TRUE),
   se_fraction = stats::sd(fraction, na.rm = TRUE) /
     sqrt(sum(is.finite(fraction))),
   mean_n_cells = mean(n_cells),
-  n_samples = .N
+  n_samples = sum(is.finite(fraction))
 ), by = .(condition, Inflammation.Zone)]
 data.table::fwrite(
   cd206lo_ratio,
