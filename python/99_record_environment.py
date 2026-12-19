@@ -21,11 +21,12 @@ EXPECTED_PACKAGES = {
     "pyscenic": "0.12.1",
     "scanpy": "1.10.2",
     "scipy": "1.11.4",
-    "scvelo": "0.3.2",
+    "scvelo": "0.3.3",
+    "numpy": "1.23.5",
 }
 IMPORTS = (
     "anndata", "arboreto.algo", "ctxcore", "dask", "pandas",
-    "pyscenic.aucell", "scanpy", "scipy", "scvelo",
+    "pyscenic.aucell", "pyscenic.prune", "scanpy", "scipy", "scvelo",
 )
 
 
